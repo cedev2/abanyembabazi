@@ -31,7 +31,15 @@ if (!in_array($entity, $allowed_entities)) {
 
 $table = $entity;
 
+// Helper to get actual columns for a table
+function getTableColumns($pdo, $table) {
+    $stmt = $pdo->prepare("DESCRIBE $table");
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
+
 try {
+    $columns = getTableColumns($pdo, $table);
 
     switch ($method) {
         case 'GET':
@@ -43,7 +51,6 @@ try {
             } else {
                 $query = "SELECT * FROM $table";
 
-                // SiteSettings special case — return single row
                 if ($entity == 'SiteSettings') {
                     $query = "SELECT * FROM $table LIMIT 1";
                     $stmt = $pdo->query($query);
@@ -59,7 +66,9 @@ try {
                         $dir = 'DESC';
                     }
                     $sort = preg_replace('/[^a-zA-Z0-9_]/', '', $sort);
-                    $query .= " ORDER BY $sort $dir";
+                    if (in_array($sort, $columns)) {
+                        $query .= " ORDER BY $sort $dir";
+                    }
                 }
 
                 if (isset($_GET['limit'])) {
@@ -80,12 +89,13 @@ try {
                 exit;
             }
 
-            // Remove 'id' to let auto-increment handle it
+            // Sanitize data — only keep valid columns
+            $data = array_intersect_key($data, array_flip($columns));
             unset($data['id']);
 
             if (empty($data)) {
                 http_response_code(400);
-                echo json_encode(["error" => "No data provided"]);
+                echo json_encode(["error" => "No valid data provided"]);
                 exit;
             }
 
@@ -112,11 +122,12 @@ try {
                 exit;
             }
 
-            // Remove 'id' from data — never update the primary key
+            // Sanitize data — only keep valid columns
+            $data = array_intersect_key($data, array_flip($columns));
             unset($data['id']);
 
             if (empty($data)) {
-                echo json_encode(["success" => true]);
+                echo json_encode(["success" => true, "message" => "No changes needed"]);
                 exit;
             }
 
@@ -149,15 +160,9 @@ try {
 
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode([
-        "error" => "Database error",
-        "message" => $e->getMessage()
-    ]);
+    echo json_encode(["error" => "Database error", "message" => $e->getMessage()]);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode([
-        "error" => "Server error",
-        "message" => $e->getMessage()
-    ]);
+    echo json_encode(["error" => "Server error", "message" => $e->getMessage()]);
 }
 ?>

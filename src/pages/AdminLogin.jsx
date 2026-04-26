@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Heart, Lock, ArrowLeft } from "lucide-react";
+import { Heart, Lock, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,6 +9,7 @@ import { apiClient } from "@/api/client";
 
 export default function AdminLogin() {
   const [form, setForm] = useState({ username: "", password: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -18,10 +19,15 @@ export default function AdminLogin() {
     setLoading(true);
     setError("");
     try {
-        const admins = await apiClient.entities('Admins').list();
+      const admins = await apiClient.entities('Admins').list();
         const user = (admins || []).find(a => a.email === form.username && a.password === form.password);
         
         if (user) {
+            if (user.status === "Deactivated") {
+                setError("Your account has been deactivated by the system administrator.");
+                setLoading(false);
+                return;
+            }
             localStorage.setItem("admin_auth", "true");
             localStorage.setItem("admin_user", JSON.stringify(user));
             navigate("/admin");
@@ -29,7 +35,7 @@ export default function AdminLogin() {
             setError("Invalid email or password. Please try again.");
         }
     } catch (err) {
-        setError("Connection error. Please check your backend.");
+      setError("Connection error. Please check your backend.");
     }
     setLoading(false);
   };
@@ -69,21 +75,27 @@ export default function AdminLogin() {
                 value={form.username}
                 onChange={e => setForm(f => ({ ...f, username: e.target.value }))}
                 placeholder="admin@example.com"
-
                 className="bg-background/10 border-background/20 text-background placeholder:text-background/30 rounded-xl h-12 focus:border-primary"
                 required
               />
             </div>
-            <div>
+            <div className="relative">
               <Label className="text-background/70 text-sm mb-2 block">Password</Label>
               <Input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={form.password}
                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
                 placeholder="Enter password"
-                className="bg-background/10 border-background/20 text-background placeholder:text-background/30 rounded-xl h-12 focus:border-primary"
+                className="bg-background/10 border-background/20 text-background placeholder:text-background/30 rounded-xl h-12 focus:border-primary pr-12"
                 required
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-2 bottom-2 h-8 w-8 flex items-center justify-center bg-white rounded-lg text-black shadow-lg hover:bg-white/90 active:scale-95 transition-all"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
             {error && (
               <p className="text-red-400 text-sm bg-red-400/10 rounded-lg px-3 py-2">{error}</p>
@@ -91,12 +103,11 @@ export default function AdminLogin() {
             <Button type="submit" size="lg" disabled={loading} className="w-full rounded-xl font-medium text-base">
               {loading ? "Verifying..." : "Login"}
             </Button>
-
           </form>
         </div>
 
-        <p className="text-center text-background/30 text-xs mt-6">
-          Protected area — authorized personnel only
+        <p className="text-center text-white/20 text-xs mt-8">
+          &copy; {new Date().getFullYear()} Abanyembabazi Organization · Protected Access
         </p>
       </div>
     </div>

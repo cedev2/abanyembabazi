@@ -187,7 +187,7 @@ export default function Donate() {
               <div className="flex gap-3">
                 <Input
                   type="number"
-                  min="500"
+                  min="1"
                   value={customAmount}
                   onChange={e => { setCustomAmount(e.target.value); setAmount(null); }}
                   placeholder="e.g. 15000"
@@ -202,7 +202,7 @@ export default function Donate() {
               </div>
             )}
 
-            <Button onClick={() => setStep(2)} disabled={!finalAmount || finalAmount < 500}
+            <Button onClick={() => setStep(2)} disabled={!finalAmount || finalAmount < 1}
               size="lg" className="rounded-none px-12 h-13 text-base font-semibold tracking-wide w-full sm:w-auto">
               Continue — {finalAmount > 0 ? `${finalAmount.toLocaleString()} RWF` : "Select an amount"}
               <ChevronRight className="h-5 w-5 ml-1" />

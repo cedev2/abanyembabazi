@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { Users, FolderOpen, Handshake, Settings, LayoutDashboard, ArrowLeft, Menu, X, HeartHandshake, Newspaper, CalendarDays, Heart, MessageSquare, LogOut } from "lucide-react";
 import PageTransition from "./PageTransition";
+import { apiClient } from "@/api/client";
 
 export default function AdminLayout() {
   const location = useLocation();
@@ -13,6 +14,25 @@ export default function AdminLayout() {
     localStorage.removeItem("admin_user");
     navigate("/admin-login");
   };
+
+  // Real-time Session Check
+  useEffect(() => {
+    const checkSession = async () => {
+      const stored = localStorage.getItem("admin_user");
+      if (!stored) return;
+      try {
+        const user = JSON.parse(stored);
+        const admins = await apiClient.entities('Admins').list();
+        const current = admins.find(a => a.id === user.id);
+        if (!current || current.status === 'Deactivated') {
+          handleLogout();
+        }
+      } catch (e) {
+        console.error("Session verification failed");
+      }
+    };
+    checkSession();
+  }, []);
 
   const navItems = [
     { label: "Dashboard", path: "/admin", icon: LayoutDashboard },

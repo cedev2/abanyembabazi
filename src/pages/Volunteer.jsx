@@ -30,9 +30,12 @@ export default function Volunteer() {
     const file = e.target.files[0];
     if (!file) return;
     setUploading(true);
-    // Mock upload for now
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setForm(f => ({ ...f, cv_url: "mock_cv_url" }));
+    try {
+      const url = await apiClient.uploadPhoto(file);
+      setForm(f => ({ ...f, cv_url: url }));
+    } catch (err) {
+      alert('CV upload failed: ' + err.message);
+    }
     setUploading(false);
   };
 

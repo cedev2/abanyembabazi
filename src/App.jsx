@@ -30,6 +30,8 @@ import AdminBlog from './pages/admin/AdminBlog';
 import AdminEvents from './pages/admin/AdminEvents';
 import AdminDonations from './pages/admin/AdminDonations';
 import AdminTestimonials from './pages/admin/AdminTestimonials';
+import DevLogin from './pages/DevLogin';
+import DevDashboard from './pages/DevDashboard';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -72,6 +74,10 @@ const AuthenticatedApp = () => {
 
       {/* Admin Login */}
       <Route path="/admin-login" element={<AdminLogin />} />
+
+      {/* Dev Portal */}
+      <Route path="/dev-login" element={<DevLogin />} />
+      <Route path="/dev/dashboard" element={<DevDashboard />} />
 
       {/* Admin Routes */}
       <Route path="/admin" element={<AdminGuard><AdminLayout /></AdminGuard>}>

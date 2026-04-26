@@ -36,7 +36,7 @@ export default function AdminDonations() {
 
 
   const filtered = filter === "All" ? donations : donations.filter(d => d.status === filter);
-  const total = donations.filter(d => d.status === "Confirmed").reduce((s, d) => s + (d.amount || 0), 0);
+  const total = donations.filter(d => d.status === "Confirmed").reduce((s, d) => s + Number(d.amount || 0), 0);
 
   return (
     <div>
@@ -91,7 +91,7 @@ export default function AdminDonations() {
                   <p className="text-xs text-muted-foreground">{d.payment_method}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-heading font-bold text-primary text-lg">{(d.amount || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">RWF</span></p>
+                  <p className="font-heading font-bold text-primary text-lg">{Number(d.amount || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">RWF</span></p>
                   <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full border ${statusColors[d.status] || ""}`}>{d.status}</span>
                 </div>
               </div>

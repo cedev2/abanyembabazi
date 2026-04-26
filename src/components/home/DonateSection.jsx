@@ -16,7 +16,7 @@ const donationMethods = [
   {
     icon: Hash,
     title: "USSD Code",
-    detail: "*182*1*999969#",
+    detail: "*182*8*1*999969#",
     description: "Dial this code on your phone to donate instantly",
     action: null,
     actionLabel: "Dial to Donate",

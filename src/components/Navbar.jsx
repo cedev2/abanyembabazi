@@ -49,7 +49,8 @@ export default function Navbar() {
               <Heart className="h-4 w-4 text-white" />
             </div>
             <span className={`font-heading font-bold text-base hidden sm:block transition-colors ${scrolled ? "text-foreground" : "text-white"}`}>
-              Abanyembabazi
+              Abanyembabazi <br />
+              Organization
             </span>
           </Link>
 
@@ -118,7 +119,7 @@ export default function Navbar() {
               </Link>
               <Link to="/admin-login">
                 <button className="w-full border border-border text-foreground/60 py-2.5 text-sm font-medium hover:border-foreground hover:text-foreground transition-colors">
-                  Admin Panel
+                  Admin 
                 </button>
               </Link>
             </div>
