@@ -1,6 +1,6 @@
 # Abanyembabazi Organization Web Portal
 
-![Abanyembabazi Logo](/logo.png)
+
 
 Abanyembabazi is a comprehensive web platform designed for the **Abanyembabazi Foundation**, a non-profit organization dedicated to restoring dignity and hope to vulnerable children, mothers, and families in Rwanda. The platform features a premium, interactive public website and a powerful administrative dashboard for managing organizational data, applications, and analytics.
 
