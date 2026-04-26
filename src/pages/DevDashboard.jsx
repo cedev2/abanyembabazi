@@ -11,7 +11,8 @@ import {
   LogOut,
   AlertTriangle,
   CheckCircle,
-  FileText
+  FileText,
+  Heart
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/api/client";
@@ -30,7 +31,7 @@ import {
 
 export default function DevDashboard() {
   const [admins, setAdmins] = useState([]);
-  const [stats, setStats] = useState({ apps: 0, vols: 0, projects: 0, donations: 0 });
+  const [stats, setStats] = useState({ apps: 0, vols: 0, projects: 0, donations: 0, visits: 0, totalAmount: 0 });
   const [loading, setLoading] = useState(true);
   const [chartData, setChartData] = useState([]);
   const navigate = useNavigate();
@@ -38,21 +39,35 @@ export default function DevDashboard() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [allAdmins, allApps, allVols, allProjects, allDonations] = await Promise.all([
+      const [allAdmins, allApps, allVols, allProjects, allDonations, settings] = await Promise.all([
         apiClient.entities('Admins').list(),
         apiClient.entities('applications').list(),
         apiClient.entities('volunteers').list(),
         apiClient.entities('projects').list(),
         apiClient.entities('donations').list(),
+        apiClient.settings.get(),
       ]);
+
+      const allDons = allDonations || [];
+      const totalAmt = allDons.reduce((acc, d) => acc + (parseFloat(d.amount) || 0), 0);
 
       setAdmins(allAdmins || []);
       setStats({
         apps: allApps?.length || 0,
         vols: allVols?.length || 0,
         projects: allProjects?.length || 0,
-        donations: allDonations?.length || 0
+        donations: allDons.length,
+        totalAmount: totalAmt,
+        visits: settings?.dashboard_visits || 0
       });
+
+      // Increment visits (internal logic)
+      if (settings) {
+        apiClient.entities('settings').update(settings.id, { 
+          ...settings, 
+          dashboard_visits: (parseInt(settings.dashboard_visits) || 0) + 1 
+        }).catch(e => console.error("Failed to increment visits", e));
+      }
 
       // Prepare analytics data
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -139,10 +154,10 @@ export default function DevDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
         {/* Stat Cards */}
         {[
-          { label: "Data_Entities", val: stats.projects, icon: Database, color: "emerald" },
-          { label: "Partner_Nodes", val: stats.apps, icon: Zap, color: "emerald" },
+          { label: "Total_Donations", val: stats.totalAmount.toLocaleString() + " RWF", icon: Heart, color: "rose" },
+          { label: "Portal_Visits", val: stats.visits, icon: Activity, color: "emerald" },
           { label: "Volunteer_Grid", val: stats.vols, icon: Users, color: "emerald" },
-          { label: "System_Log", val: stats.donations, icon: FileText, color: "emerald" },
+          { label: "System_Entities", val: stats.projects + stats.apps, icon: Database, color: "emerald" },
         ].map((s, i) => (
           <div key={i} className="bg-[#0a0a0a] border border-emerald-500/10 rounded-2xl p-6 relative overflow-hidden group">
             <div className="absolute top-0 right-0 p-2 opacity-5">
@@ -150,7 +165,7 @@ export default function DevDashboard() {
             </div>
             <p className="text-[10px] uppercase tracking-widest text-emerald-500/40 mb-1">{s.label}</p>
             <div className="flex items-end gap-2">
-              <h3 className="text-3xl font-bold text-white tracking-tighter">{s.val.toLocaleString()}</h3>
+              <h3 className="text-2xl font-bold text-white tracking-tighter">{s.val}</h3>
               <div className="h-4 w-1 bg-emerald-500 mb-1.5 animate-pulse" />
             </div>
           </div>

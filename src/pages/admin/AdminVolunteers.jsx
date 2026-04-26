@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Users, Mail, Phone, Clock, CheckCircle, XCircle, Eye, MessageSquare, FileText, ExternalLink, Calendar, Zap, Search } from "lucide-react";
+import { Users, Mail, Phone, Clock, CheckCircle, XCircle, Eye, MessageSquare, FileText, ExternalLink, Calendar, Zap, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -48,6 +48,16 @@ export default function AdminVolunteers() {
         load();
     } catch (error) {
         console.error("Update notes failed", error);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm("Are you sure you want to permanently delete this application?")) return;
+    try {
+      await apiClient.entities('volunteers').delete(id);
+      load();
+    } catch (err) {
+      alert("Delete failed: " + err.message);
     }
   };
 
@@ -214,6 +224,11 @@ export default function AdminVolunteers() {
                     <a href={`mailto:${app.email}`}>
                       <Button size="sm" className="rounded-xl h-9 text-xs">Reply</Button>
                     </a>
+                    <button onClick={() => handleDelete(app.id)}
+                      className="h-9 w-9 rounded-xl flex items-center justify-center bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all border border-red-100"
+                      title="Delete Application">
+                      <Trash2 className="h-4 w-4" />
+                    </button>
                   </div>
 
                   {notesOpen === app.id && (

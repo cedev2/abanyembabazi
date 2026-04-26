@@ -193,7 +193,7 @@ export default function AdminSettings() {
             <Label className="mb-3 block text-sm font-medium">Organization Logo</Label>
             <div className="flex items-start gap-4">
               {settings.logo_url ? (
-                <img src={settings.logo_url} alt="Logo" className="h-20 w-20 rounded-xl object-contain border border-border bg-muted" />
+                <img src={apiClient.getImageUrl(settings.logo_url)} alt="Logo" className="h-20 w-20 rounded-xl object-contain border border-border bg-muted" />
               ) : (
                 <div className="h-20 w-20 rounded-xl border-2 border-dashed border-border bg-muted flex items-center justify-center">
                   <Heart className="h-8 w-8 text-muted-foreground/30" />
@@ -222,7 +222,7 @@ export default function AdminSettings() {
             <Label className="mb-3 block text-sm font-medium">Homepage Hero Image</Label>
             <div className="flex items-start gap-4">
               {settings.hero_image ? (
-                <img src={settings.hero_image} alt="Hero" className="h-20 w-32 rounded-xl object-cover border border-border" />
+                <img src={apiClient.getImageUrl(settings.hero_image)} alt="Hero" className="h-20 w-32 rounded-xl object-cover border border-border" />
               ) : (
                 <div className="h-20 w-32 rounded-xl border-2 border-dashed border-border bg-muted flex items-center justify-center">
                   <Image className="h-8 w-8 text-muted-foreground/30" />

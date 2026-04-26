@@ -21,7 +21,7 @@ export default function Home() {
 
   const slides = [
     {
-      image: settings?.hero_image || "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1920&q=80",
+      image: apiClient.getImageUrl(settings?.hero_image) || "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1920&q=80",
       title: settings?.hero_title || "From Hope to Healing",
       subtitle: settings?.hero_subtitle || "Restoring dignity and hope to vulnerable children, mothers, and families in Rwanda through hospital care, child welfare, and community health programs."
     },
@@ -244,7 +244,7 @@ export default function Home() {
                 <div key={project.id} className="group bg-card border border-border overflow-hidden hover:shadow-xl transition-all duration-400">
                   <div className="h-52 overflow-hidden bg-muted">
                     {project.photo ? (
-                      <img src={project.photo} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600" />
+                      <img src={apiClient.getImageUrl(project.photo)} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <Heart className="h-12 w-12 text-muted-foreground/20" />
@@ -289,7 +289,7 @@ export default function Home() {
                 <div key={member.id} className="group text-center">
                   <div className="relative mx-auto w-28 h-28 mb-5 overflow-hidden border-2 border-border group-hover:border-primary transition-colors duration-300">
                     {member.photo ? (
-                      <img src={member.photo} alt={member.full_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-400" />
+                      <img src={apiClient.getImageUrl(member.photo)} alt={member.full_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-400" />
                     ) : (
                       <div className="w-full h-full bg-muted flex items-center justify-center">
                         <Users className="h-8 w-8 text-muted-foreground/40" />

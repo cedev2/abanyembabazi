@@ -97,7 +97,7 @@ export default function Projects() {
                 >
                   <div className="relative h-72 lg:h-auto overflow-hidden bg-muted">
                     {featured.photo ? (
-                      <img src={featured.photo} alt={featured.title}
+                      <img src={apiClient.getImageUrl(featured.photo)} alt={featured.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-muted">
@@ -138,7 +138,7 @@ export default function Projects() {
                       className="group cursor-pointer bg-card border border-border overflow-hidden hover:shadow-xl transition-all duration-400">
                       <div className="relative h-52 overflow-hidden bg-muted">
                         {project.photo ? (
-                          <img src={project.photo} alt={project.title}
+                          <img src={apiClient.getImageUrl(project.photo)} alt={project.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-600" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
@@ -180,7 +180,7 @@ export default function Projects() {
           <div className="bg-background w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
             {selected.photo && (
               <div className="h-72 overflow-hidden bg-muted">
-                <img src={selected.photo} alt={selected.title} className="w-full h-full object-cover" />
+                <img src={apiClient.getImageUrl(selected.photo)} alt={selected.title} className="w-full h-full object-cover" />
               </div>
             )}
             <div className="p-8">

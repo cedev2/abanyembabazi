@@ -1,5 +1,6 @@
 const BASE_URL = 'http://localhost/ABANYEMBABAZI/backend/api.php?path=';
 const UPLOAD_URL = 'http://localhost/ABANYEMBABAZI/backend/upload.php';
+const SITE_ROOT = 'http://localhost/ABANYEMBABAZI/public/';
 
 const TABLE_MAP = {
     'projects': 'Project',
@@ -14,6 +15,27 @@ const TABLE_MAP = {
 };
 
 export const apiClient = {
+    getImageUrl: (url) => {
+        try {
+            if (!url) return '';
+            if (typeof url !== 'string') return '';
+            if (url.startsWith('http')) return url;
+            
+            // Remove leading slash if it exists
+            const path = url.startsWith('/') ? url.slice(1) : url;
+            
+            // Ensure path starts with uploads/ (this is where our files go)
+            if (path.startsWith('uploads/')) {
+                return `${SITE_ROOT}${path}`;
+            }
+            
+            return url;
+        } catch (e) {
+            console.error("URL resolution failed", e);
+            return '';
+        }
+    },
+
     fetch: async (endpoint, options = {}) => {
         try {
             const url = `${BASE_URL}${endpoint}`;

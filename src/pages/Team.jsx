@@ -81,7 +81,7 @@ export default function Team() {
                   <div className="relative h-72 overflow-hidden bg-muted">
                     {member.photo ? (
                       <img
-                        src={member.photo}
+                        src={apiClient.getImageUrl(member.photo)}
                         alt={member.full_name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
