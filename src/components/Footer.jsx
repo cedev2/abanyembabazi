@@ -1,7 +1,23 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Heart, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { apiClient } from "@/api/client";
 
 export default function Footer() {
+  const [settings, setSettings] = useState(null);
+
+  useEffect(() => {
+    apiClient.settings.get().then(s => { if (s) setSettings(s); }).catch(() => {});
+  }, []);
+
+  const whatsappRaw = (settings?.whatsapp_number || "250787069078").replace(/[^0-9]/g, "");
+  const whatsappDisplay = `+${whatsappRaw}`;
+  const whatsappLink = `https://wa.me/${whatsappRaw}`;
+  const ussd = settings?.ussd_code || "*182*8*1*999969#";
+  const bankAccount = settings?.bank_account || "100219584557";
+  const bankName = settings?.bank_name || "Bank of Kigali";
+  const accountName = settings?.account_name || "Abanyembabazi";
+
   const links = [
     { label: "Home",           path: "/" },
     { label: "About Us",       path: "/about" },
@@ -34,11 +50,8 @@ export default function Footer() {
           {/* Brand — wider column */}
           <div className="md:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="Abanyembabazi Logo" className="h-10 w-10 object-contain rounded-full" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }} />
-              <div className="h-9 w-9 bg-primary items-center justify-center hidden">
-                <Heart className="h-4 w-4 text-white" />
-              </div>
-              <span className="font-heading font-bold text-xl tracking-tight">Abanyembabazi</span>
+              <img src={apiClient.getImageUrl(settings?.logo_url) || "/logo.png"} alt="Abanyembabazi Logo" className="h-10 w-10 object-contain rounded-full" onError={(e) => { e.target.src = '/logo.png'; }} />
+              <span className="font-heading font-bold text-xl tracking-tight">{settings?.site_name || "Abanyembabazi"}</span>
             </div>
             <p className="text-sm text-white/45 leading-relaxed max-w-xs">
               Restoring hope and dignity to vulnerable communities through healthcare,
@@ -71,16 +84,16 @@ export default function Footer() {
             <div className="space-y-4 text-sm text-white/50">
               <div>
                 <p className="text-white/80 font-semibold text-xs uppercase tracking-wide mb-1">WhatsApp</p>
-                <p>+250 787 069 078</p>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">{whatsappDisplay}</a>
               </div>
               <div>
                 <p className="text-white/80 font-semibold text-xs uppercase tracking-wide mb-1">USSD</p>
-                <p className="font-mono tracking-wider">*182*8*1*999969#</p>
+                <p className="font-mono tracking-wider">{ussd}</p>
               </div>
               <div>
-                <p className="text-white/80 font-semibold text-xs uppercase tracking-wide mb-1">Bank of Kigali</p>
-                <p>100219584557</p>
-                <p className="text-white/35">Abanyembabazi</p>
+                <p className="text-white/80 font-semibold text-xs uppercase tracking-wide mb-1">{bankName}</p>
+                <p>{bankAccount}</p>
+                <p className="text-white/35">{accountName}</p>
               </div>
             </div>
           </div>
@@ -89,12 +102,20 @@ export default function Footer() {
           <div className="md:col-span-3">
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-6">Contact</h4>
             <div className="space-y-4">
-              <a href="tel:+250787069078" className="flex items-center gap-3 text-sm text-white/50 hover:text-primary transition-colors group">
+              <a href={`tel:+${whatsappRaw}`} className="flex items-center gap-3 text-sm text-white/50 hover:text-primary transition-colors group">
                 <div className="h-8 w-8 border border-white/10 flex items-center justify-center group-hover:border-primary/50 transition-colors">
                   <Phone className="h-3.5 w-3.5" />
                 </div>
-                +250 787 069 078
+                {whatsappDisplay}
               </a>
+              {settings?.contact_email && (
+                <a href={`mailto:${settings.contact_email}`} className="flex items-center gap-3 text-sm text-white/50 hover:text-primary transition-colors group">
+                  <div className="h-8 w-8 border border-white/10 flex items-center justify-center group-hover:border-primary/50 transition-colors">
+                    <Mail className="h-3.5 w-3.5" />
+                  </div>
+                  {settings.contact_email}
+                </a>
+              )}
               <div className="flex items-center gap-3 text-sm text-white/50">
                 <div className="h-8 w-8 border border-white/10 flex items-center justify-center">
                   <MapPin className="h-3.5 w-3.5" />

@@ -4,6 +4,7 @@ import { ShieldAlert, Terminal, ArrowLeft, Eye, EyeOff, Zap } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { apiClient } from "@/api/client";
 
 export default function DevLogin() {
   const [form, setForm] = useState({ username: "", password: "" });
@@ -17,12 +18,11 @@ export default function DevLogin() {
     setLoading(true);
     setError("");
 
-    // Hardcoded Developer Credentials
-    if (form.username === "Cedrick" && form.password === "Acoding52") {
-      localStorage.setItem("dev_auth", "true");
+    try {
+      await apiClient.auth.devLogin(form.username, form.password);
       navigate("/dev/dashboard");
-    } else {
-      setError("Invalid Developer Credentials.");
+    } catch (err) {
+      setError(err.message || "Invalid Developer Credentials.");
     }
     setLoading(false);
   };

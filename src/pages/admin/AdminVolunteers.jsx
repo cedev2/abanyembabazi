@@ -194,7 +194,7 @@ export default function AdminVolunteers() {
                   )}
 
                   {app.cv_url && (
-                    <a href={app.cv_url} target="_blank" rel="noopener noreferrer"
+                    <a href={apiClient.getImageUrl(app.cv_url)} target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-sm text-primary font-medium hover:underline mb-3">
                       <FileText className="h-4 w-4" />View CV / Resume<ExternalLink className="h-3 w-3" />
                     </a>

@@ -104,28 +104,13 @@ export default function AdminSettings() {
 
     setPassLoading(true);
     try {
-      // 1. Verify current password
-      const admins = await apiClient.entities('Admins').list();
-      const admin = admins.find(a => a.id === currentUser.id);
-      
-      if (!admin || admin.password !== passForm.current) {
-        setPassError("Current password is incorrect.");
-        setPassLoading(false);
-        return;
-      }
-
-      // 2. Update password
-      await apiClient.entities('Admins').update(currentUser.id, { password: passForm.new });
-      
-      // 3. Update local storage user info
-      const updatedUser = { ...currentUser, password: passForm.new };
-      localStorage.setItem("admin_user", JSON.stringify(updatedUser));
+      await apiClient.auth.changePassword(passForm.current, passForm.new);
 
       setPassSuccess(true);
       setPassForm({ current: "", new: "", confirm: "" });
       setTimeout(() => setPassSuccess(false), 5000);
     } catch (err) {
-      setPassError("Failed to update password. Please try again.");
+      setPassError(err.message || "Failed to update password. Please try again.");
     }
     setPassLoading(false);
   };

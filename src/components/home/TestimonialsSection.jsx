@@ -8,7 +8,7 @@ export default function TestimonialsSection() {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    apiClient.testimonials.getAll().then(setTestimonials);
+    apiClient.testimonials.getAll().then(d => setTestimonials((d || []).filter(t => t.status === "Published")));
   }, []);
 
 
@@ -45,7 +45,7 @@ export default function TestimonialsSection() {
 
             <div className="flex items-center gap-4">
               {t.photo ? (
-                <img src={t.photo} alt={t.name} className="h-14 w-14 object-cover border-2 border-primary/40" />
+                <img src={apiClient.getImageUrl(t.photo)} alt={t.author} className="h-14 w-14 object-cover border-2 border-primary/40" />
               ) : (
                 <div className="h-14 w-14 bg-white/10 flex items-center justify-center border border-white/20">
                   <Users className="h-6 w-6 text-white/40" />

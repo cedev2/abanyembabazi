@@ -81,12 +81,16 @@ export default function DevDashboard() {
 
     } catch (error) {
       console.error("Dev Data Load Failed", error);
+      if ((error.message || "").toLowerCase().includes("unauthorized")) {
+        handleLogout();
+        return;
+      }
     }
     setLoading(false);
   };
 
   useEffect(() => {
-    if (!localStorage.getItem("dev_auth")) {
+    if (!localStorage.getItem("dev_auth") || !localStorage.getItem("dev_token")) {
       navigate("/dev-login");
       return;
     }
@@ -115,6 +119,7 @@ export default function DevDashboard() {
 
   const handleLogout = () => {
     localStorage.removeItem("dev_auth");
+    localStorage.removeItem("dev_token");
     navigate("/dev-login");
   };
 

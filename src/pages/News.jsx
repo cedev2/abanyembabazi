@@ -22,7 +22,7 @@ export default function News() {
 
   useEffect(() => {
     apiClient.blog.getAll().then(d => {
-      setPosts(d || []);
+      setPosts((d || []).filter(p => p.status === "Published"));
       setLoading(false);
     });
   }, []);
@@ -58,7 +58,7 @@ export default function News() {
         </div>
         {selected.photo && (
           <div className="w-full h-72 sm:h-96 overflow-hidden">
-            <img src={selected.photo} alt={selected.title} className="w-full h-full object-cover" />
+            <img src={apiClient.getImageUrl(selected.photo)} alt={selected.title} className="w-full h-full object-cover" />
           </div>
         )}
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -116,7 +116,7 @@ export default function News() {
                   className="cursor-pointer group mb-12 rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all bg-card flex flex-col lg:flex-row">
                   <div className="lg:w-1/2 h-64 lg:h-auto overflow-hidden bg-muted">
                     {featured.photo ? (
-                      <img src={featured.photo} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img src={apiClient.getImageUrl(featured.photo)} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <Newspaper className="h-16 w-16 text-muted-foreground/20" />
@@ -154,7 +154,7 @@ export default function News() {
                       className="cursor-pointer group bg-card rounded-2xl border border-border overflow-hidden shadow-sm hover:shadow-lg transition-all">
                       <div className="h-48 overflow-hidden bg-muted">
                         {post.photo ? (
-                          <img src={post.photo} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <img src={apiClient.getImageUrl(post.photo)} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
                             <Newspaper className="h-10 w-10 text-muted-foreground/20" />

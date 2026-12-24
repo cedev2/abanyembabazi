@@ -19,23 +19,17 @@ export default function AdminLogin() {
     setLoading(true);
     setError("");
     try {
-      const admins = await apiClient.entities('Admins').list();
-        const user = (admins || []).find(a => a.email === form.username && a.password === form.password);
-        
-        if (user) {
-            if (user.status === "Deactivated") {
-                setError("Your account has been deactivated by the system administrator.");
-                setLoading(false);
-                return;
-            }
-            localStorage.setItem("admin_auth", "true");
-            localStorage.setItem("admin_user", JSON.stringify(user));
-            navigate("/admin");
-        } else {
-            setError("Invalid email or password. Please try again.");
-        }
+      await apiClient.auth.login(form.username, form.password);
+      navigate("/admin");
     } catch (err) {
-      setError("Connection error. Please check your backend.");
+      const msg = err.message || "";
+      if (msg === "Invalid email or password") {
+        setError(msg + ". Please try again.");
+      } else if (msg) {
+        setError(msg);
+      } else {
+        setError("Connection error. Please check your backend.");
+      }
     }
     setLoading(false);
   };

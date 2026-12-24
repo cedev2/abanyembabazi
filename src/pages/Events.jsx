@@ -128,7 +128,7 @@ export default function Events() {
           <div className="bg-background w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
             {selected.image && (
               <div className="h-56 overflow-hidden">
-                <img src={selected.image} alt={selected.title} className="w-full h-full object-cover" />
+                <img src={apiClient.getImageUrl(selected.image)} alt={selected.title} className="w-full h-full object-cover" />
               </div>
             )}
             <div className="p-8">
@@ -185,7 +185,7 @@ function EventCard({ event, onClick, past }) {
       className={`group border border-border bg-card overflow-hidden cursor-pointer hover:shadow-lg hover:border-primary/30 transition-all duration-300 ${past ? "grayscale" : ""}`}>
       {event.photo ? (
         <div className="h-44 overflow-hidden">
-          <img src={event.photo} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <img src={apiClient.getImageUrl(event.photo)} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         </div>
       ) : (
         <div className="h-44 bg-muted flex items-center justify-center">

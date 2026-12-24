@@ -182,7 +182,7 @@ export default function AdminEvents() {
                       </div>
                     </Label>
                     <input id="event-img" type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploading} />
-                    {form.image && <img src={form.image} alt="Preview" className="h-12 w-12 rounded-lg object-cover border border-border" />}
+                    {form.image && <img src={apiClient.getImageUrl(form.image)} alt="Preview" className="h-12 w-12 rounded-lg object-cover border border-border" />}
                   </div>
                   <Input value={form.image} onChange={e => setForm(f => ({ ...f, image: e.target.value }))} placeholder="Or paste image URL" className="rounded-xl text-sm" />
                 </div>
@@ -225,7 +225,7 @@ export default function AdminEvents() {
               </div>
 
               {event.image && (
-                <img src={event.image} alt={event.title} className="h-14 w-20 object-cover rounded-lg border border-border shrink-0 hidden sm:block" />
+                <img src={apiClient.getImageUrl(event.image)} alt={event.title} className="h-14 w-20 object-cover rounded-lg border border-border shrink-0 hidden sm:block" />
               )}
 
               <div className="flex-1 min-w-0">

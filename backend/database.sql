@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS SiteSettings (
     hero_title VARCHAR(255) DEFAULT 'From Hope to Healing',
     hero_subtitle TEXT,
     hero_image VARCHAR(255),
+    logo_url VARCHAR(255),
+    dashboard_visits INT DEFAULT 0,
     contact_email VARCHAR(255),
     contact_phone VARCHAR(255),
     address TEXT,
@@ -165,7 +167,9 @@ CREATE TABLE IF NOT EXISTS Admins (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    status VARCHAR(20) DEFAULT 'Active',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Password is hashed on first login (or run backend/migrate.php)
 INSERT INTO Admins (email, password) VALUES ('abanyembabazi@gmail.com', '123456789');

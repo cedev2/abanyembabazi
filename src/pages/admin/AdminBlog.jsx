@@ -195,7 +195,7 @@ export default function AdminBlog() {
                       </div>
                     </Label>
                     <input id="blog-img" type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploading} />
-                    {form.featured_image && <img src={form.featured_image} alt="Preview" className="h-12 w-20 rounded-lg object-cover border border-border" />}
+                    {form.featured_image && <img src={apiClient.getImageUrl(form.featured_image)} alt="Preview" className="h-12 w-20 rounded-lg object-cover border border-border" />}
                   </div>
                   <Input value={form.featured_image} onChange={e => setForm(f => ({ ...f, featured_image: e.target.value }))} placeholder="Or paste image URL" className="rounded-xl text-sm" />
                 </div>
@@ -235,7 +235,7 @@ export default function AdminBlog() {
             <div key={post.id} className="bg-card rounded-2xl border border-border shadow-sm flex gap-4 p-4 items-start">
               <div className="h-16 w-24 rounded-xl overflow-hidden bg-muted shrink-0">
                 {post.featured_image ? (
-                  <img src={post.featured_image} alt={post.title} className="w-full h-full object-cover" />
+                  <img src={apiClient.getImageUrl(post.featured_image)} alt={post.title} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
                     <Newspaper className="h-6 w-6 text-muted-foreground/30" />

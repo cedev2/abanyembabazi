@@ -125,7 +125,7 @@ export default function AdminStaff() {
                       </div>
                     </Label>
                     <input id="photo-upload" type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} disabled={uploading} />
-                    {form.photo && <img src={form.photo} alt="Preview" className="h-12 w-12 rounded-lg object-cover border border-border" />}
+                    {form.photo && <img src={apiClient.getImageUrl(form.photo)} alt="Preview" className="h-12 w-12 rounded-lg object-cover border border-border" />}
                   </div>
                   <Input value={form.photo} onChange={e => setForm(f => ({ ...f, photo: e.target.value }))} placeholder="Or paste photo URL" className="rounded-xl text-sm" />
                 </div>
@@ -170,7 +170,7 @@ export default function AdminStaff() {
               <div className="flex items-center gap-4 p-4">
                 <div className="h-16 w-16 rounded-xl overflow-hidden bg-muted shrink-0">
                   {member.photo ? (
-                    <img src={member.photo} alt={member.full_name} className="w-full h-full object-cover" />
+                    <img src={apiClient.getImageUrl(member.photo)} alt={member.full_name} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <Users className="h-7 w-7 text-muted-foreground/30" />

@@ -139,7 +139,7 @@ export default function AdminTestimonials() {
                       </div>
                     </Label>
                     <input id="t-photo" type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} disabled={uploading} />
-                    {form.photo && <img src={form.photo} alt="Preview" className="h-12 w-12 rounded-full object-cover border border-border" />}
+                    {form.photo && <img src={apiClient.getImageUrl(form.photo)} alt="Preview" className="h-12 w-12 rounded-full object-cover border border-border" />}
                   </div>
                   <Input value={form.photo} onChange={e => setForm(f => ({ ...f, photo: e.target.value }))} placeholder="Or paste photo URL" className="rounded-xl text-sm" />
                 </div>
@@ -187,7 +187,7 @@ export default function AdminTestimonials() {
             <div key={t.id} className="bg-card rounded-2xl border border-border shadow-sm p-5">
               <div className="flex items-start gap-4 mb-3">
                 {t.photo ? (
-                  <img src={t.photo} alt={t.name} className="h-14 w-14 rounded-full object-cover border border-border shrink-0" />
+                  <img src={apiClient.getImageUrl(t.photo)} alt={t.name} className="h-14 w-14 rounded-full object-cover border border-border shrink-0" />
                 ) : (
                   <div className="h-14 w-14 rounded-full bg-muted flex items-center justify-center shrink-0">
                     <Quote className="h-5 w-5 text-muted-foreground/40" />

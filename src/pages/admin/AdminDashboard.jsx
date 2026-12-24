@@ -133,7 +133,7 @@ export default function AdminDashboard() {
       {/* Analytics Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Trend Chart (Area Chart now) */}
-        <div className="lg:col-span-2 bg-card rounded-2xl border border-border p-6 shadow-sm">
+        <div className="lg:col-span-2 lg:row-span-2 bg-card rounded-2xl border border-border p-6 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <Activity className="h-5 w-5 text-primary" />
@@ -172,7 +172,7 @@ export default function AdminDashboard() {
             <BarChart3 className="h-5 w-5 text-primary" />
             <h3 className="font-heading font-semibold text-foreground text-lg">Status Overview</h3>
           </div>
-          <div className="h-[300px] w-full">
+          <div className="h-[220px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={statusData}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -185,6 +185,27 @@ export default function AdminDashboard() {
                   ))}
                 </Bar>
               </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Inquiry Distribution (Pie Chart) */}
+        <div className="bg-card rounded-2xl border border-border p-6 shadow-sm">
+          <div className="flex items-center gap-2 mb-4">
+            <PieIcon className="h-5 w-5 text-primary" />
+            <h3 className="font-heading font-semibold text-foreground text-lg">Inquiry Distribution</h3>
+          </div>
+          <div className="h-[220px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={75} label>
+                  {pieData.map((entry, index) => (
+                    <Cell key={`pie-${index}`} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip />
+                <Legend />
+              </PieChart>
             </ResponsiveContainer>
           </div>
         </div>

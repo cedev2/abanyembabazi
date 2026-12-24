@@ -44,7 +44,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 shrink-0">
-            <img src="/logo.png" alt="Abanyembabazi Logo" className="h-10 w-10 object-contain rounded-full" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }} />
+            <img src={apiClient.getImageUrl(settings?.logo_url) || "/logo.png"} alt="Abanyembabazi Logo" className="h-10 w-10 object-contain rounded-full" onError={(e) => { e.target.src = '/logo.png'; }} />
             <div className="h-9 w-9 bg-primary items-center justify-center hidden">
               <Heart className="h-4 w-4 text-white" />
             </div>

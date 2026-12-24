@@ -25,15 +25,23 @@ if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
     exit;
 }
 
-// Validate file type
-$allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+// Validate file type (images + CV documents)
+$allowedMimeTypes = [
+    'image/jpeg' => 'img',
+    'image/png' => 'img',
+    'image/gif' => 'img',
+    'image/webp' => 'img',
+    'application/pdf' => 'doc',
+    'application/msword' => 'doc',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'doc',
+];
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mimeType = finfo_file($finfo, $_FILES['file']['tmp_name']);
 finfo_close($finfo);
 
-if (!in_array($mimeType, $allowedMimeTypes)) {
+if (!isset($allowedMimeTypes[$mimeType])) {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid file type. Only JPG, PNG, GIF, WEBP allowed.']);
+    echo json_encode(['error' => 'Invalid file type. Only JPG, PNG, GIF, WEBP, PDF, DOC, DOCX allowed.']);
     exit;
 }
 
@@ -51,8 +59,12 @@ if (!is_dir($uploadsDir)) {
 }
 
 // Generate a unique filename
-$ext = pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION);
-$filename = uniqid('img_', true) . '.' . strtolower($ext);
+$prefix = $allowedMimeTypes[$mimeType] . '_';
+$ext = strtolower(pathinfo($_FILES['file']['name'], PATHINFO_EXTENSION));
+if (!preg_match('/^[a-z0-9]+$/', $ext)) {
+    $ext = $mimeType === 'application/pdf' ? 'pdf' : 'docx';
+}
+$filename = uniqid($prefix, true) . '.' . $ext;
 $destination = $uploadsDir . $filename;
 
 if (!move_uploaded_file($_FILES['file']['tmp_name'], $destination)) {

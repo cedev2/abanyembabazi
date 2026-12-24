@@ -54,7 +54,11 @@ export default function Volunteer() {
             name: form.full_name, // Mapping full_name to name in DB
             email: form.email,
             phone: form.phone,
-            message: form.message + "\n\nOpportunity: " + form.opportunity + "\nSkills: " + form.skills + "\nAvailability: " + form.availability
+            cv_url: form.cv_url || null,
+            skills: form.skills,
+            availability: form.availability,
+            hours_per_week: form.hours_per_week,
+            message: form.message + "\n\nOpportunity: " + form.opportunity
         });
         setSubmitted(true);
     } catch (error) {
